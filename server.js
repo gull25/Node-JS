@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 app.use(express.json());
 
-// MongoDB Connection for 
+// MongoDB Connection for Web app
 mongoose
   .connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/myDatabase")
   .then(() => console.log("MongoDB Connected"))
@@ -32,7 +32,11 @@ app.post("/users/bulk", async (req, res) => {
   try {
     const userList = Array.isArray(req.body) ? req.body : req.body.users;
     if (!Array.isArray(userList) || userList.length === 0) {
-      return res.status(400).json({ message: "Request body must be an array or contain a 'users' array" });
+      return res
+        .status(400)
+        .json({
+          message: "Request body must be an array or contain a 'users' array",
+        });
     }
     const createdUsers = await User.insertMany(userList);
     res.status(201).json(createdUsers);
@@ -46,7 +50,11 @@ app.post("/users/bulk", async (req, res) => {
   try {
     const userList = Array.isArray(req.body) ? req.body : req.body.users;
     if (!Array.isArray(userList) || userList.length === 0) {
-      return res.status(400).json({ message: "Request body must be an array or contain a 'users' array" });
+      return res
+        .status(400)
+        .json({
+          message: "Request body must be an array or contain a 'users' array",
+        });
     }
     const createdUsers = await User.insertMany(userList);
     res.status(201).json(createdUsers);
@@ -338,7 +346,9 @@ app.delete("/users/all", async (req, res) => {
 // Update one user by ID parameter:
 app.patch("/users/:id", async (req, res) => {
   try {
-    const user = await User.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const user = await User.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+    });
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }
@@ -351,7 +361,9 @@ app.patch("/users/:id", async (req, res) => {
 // Update one user by ID parameter (Copy):
 app.patch("/users/:id", async (req, res) => {
   try {
-    const user = await User.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const user = await User.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+    });
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }
@@ -408,7 +420,6 @@ app.get("/users/stats/recent", async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
-
 
 // Health Check Endpoint
 app.get("/health", (req, res) => {

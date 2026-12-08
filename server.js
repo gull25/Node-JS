@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 app.use(express.json());
 
-// MongoDB Connection for Web app available
+// MongoDB Connection for Web app available is now
 mongoose
   .connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/myDatabase")
   .then(() => console.log("MongoDB Connected"))
